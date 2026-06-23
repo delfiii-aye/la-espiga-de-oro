@@ -1,0 +1,980 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html{
+    scroll-behavior:smooth;
+}
+/* BODY */
+body{
+    background:#faf6f1;
+    font-family:'Poppins',sans-serif;
+    color:#3d2d20;
+    overflow-x:hidden;
+}
+/* SCROLL */
+::-webkit-scrollbar{
+    width:10px;
+}
+::-webkit-scrollbar-thumb{
+    background:#8b5e34;
+    border-radius:20px;
+}
+::-webkit-scrollbar-track{
+    background:#f5ede4;
+}
+/* ENCABEZADO */
+.encabezado{
+    width:100%;
+    min-height:360px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:70px 20px;
+    background:linear-gradient(
+        135deg,
+        #4b2e1f,
+        #7b4f2d,
+        #a97845
+    );
+    border-bottom-left-radius:120px;
+    border-bottom-right-radius:120px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.header-contenido{
+    max-width:900px;
+}
+/* TITULO PANADERIA */
+.titulo-panaderia{
+    font-family:'Cinzel',serif;
+    font-size:70px;
+    color:white;
+    letter-spacing:5px;
+    text-shadow:3px 3px 10px rgba(0,0,0,.30);
+}
+/* ESPIGA DE ORO */
+.titulo-principal{
+    margin-top:10px;
+    font-family:'Playfair Display',serif;
+    font-size:52px;
+    color:#ffe7c4;
+    letter-spacing:2px;
+}
+/* DESCRIPCION */
+.descripcion{
+    margin-top:25px;
+    color:white;
+    font-size:20px;
+    line-height:1.8;
+}
+/* BIENVENIDOS */
+.hero{
+    width:100%;
+    padding:70px 20px;
+    text-align:center;
+}
+.hero h2{
+    font-family:'Playfair Display',serif;
+    font-size:52px;
+    color:#6b4021;
+    margin-bottom:30px;
+}
+/* TARJETA */
+.mensaje-bienvenida{
+    max-width:900px;
+    margin:auto;
+    background:linear-gradient(
+        90deg,
+        #fff8ef,
+        #f5d6b3,
+        #fff8ef
+    );
+    padding:30px;
+    border-radius:50px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.mensaje-bienvenida p{
+    font-size:20px;
+    color:#5c3a22;
+    line-height:1.8;
+}
+/* REDES SOCIALES */
+.redes-sociales{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+.redes-sociales a{
+    text-decoration:none;
+    color:#5d391d;
+    background:white;
+    padding:15px 25px;
+    border-radius:40px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:18px;
+    font-weight:600;
+    transition:.35s;
+    box-shadow:0 5px 15px rgba(0,0,0,.10);
+}
+.redes-sociales a:hover{
+    transform:translateY(-6px);
+    background:#8b5e34;
+    color:white;
+}
+.redes-sociales i{
+    font-size:28px;
+}
+/* TITULO PRODUCTOS */
+.titulo-productos{
+    width:fit-content;
+    margin:70px auto 50px;
+    padding:18px 60px;
+    background:linear-gradient(
+        90deg,
+        #6d4325,
+        #9c6a3c,
+        #6d4325
+    );
+    border-radius:60px;
+    box-shadow:0 8px 20px rgba(0,0,0,.20);
+}
+.titulo-productos h2{
+    font-family:'Playfair Display',serif;
+    color:white;
+    font-size:46px;
+    letter-spacing:2px;
+}
+/* ANIMACION */
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.encabezado,
+.hero,
+.titulo-productos{
+    animation:aparecer 1s ease;
+}
+/* RESPONSIVE */
+@media(max-width:768px){
+    .titulo-panaderia{
+        font-size:45px;
+    }
+    .titulo-principal{
+        font-size:35px;
+    }
+    .hero h2{
+        font-size:38px;
+    }
+    .mensaje-bienvenida{
+        border-radius:30px;
+        padding:20px;
+    }
+    .mensaje-bienvenida p{
+        font-size:17px;
+    }
+    .titulo-productos h2{
+        font-size:32px;
+    }
+}
+/* SECCIÓN PRODUCTOS */
+.productos{
+    width:100%;
+    padding:20px 0 80px;
+    background:#faf6f1;
+}
+/* CONTENEDOR DEL CARRUSEL */
+.carrusel{
+    position:relative;
+    width:90%;
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction: column;
+}
+/* SLIDER */
+.slider{
+    position:relative;
+    width:100%;
+    height:520px;
+    overflow:hidden;
+    border-radius:40px;
+    background:#ffffff;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+/* SLIDES */
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:all .30s ease;
+}
+/* SLIDE ACTIVO */
+.slide.activo{
+    opacity:1;
+    visibility:visible;
+}
+/* IMAGEN */
+.slide img{
+    width:75%;
+    height:75%;
+    object-fit:contain;
+    object-position:center;
+    transition:.5s;
+}
+/* EFECTO HOVER */
+.slide:hover img{
+    transform:scale(1.05);
+}
+/* SOMBRA SUAVE */
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.08);
+    transition:.4s;
+}
+.slide:hover::before{
+    background:rgba(0,0,0,.18);
+}
+/* OVERLAY */
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:.5s;
+    pointer-events: none;
+}
+.slide:hover .overlay{
+    opacity:1;
+}
+/* NOMBRE DEL PRODUCTO */
+.overlay h3{
+    font-family:'Playfair Display',serif;
+    font-size:48px;
+    color:#2f1c10;
+    background:rgba(255,255,255,.90);
+    padding:15px 40px;
+    border-radius:50px;
+    margin-bottom:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+/* PRECIO */
+.overlay p{
+    background:#fff5e9;
+    color:#6b4021;
+    padding:10px 30px;
+    border-radius:30px;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+/* CONTENEDOR BOTONES */
+.botones{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    pointer-events: auto;
+}
+/* BOTONES */
+.botones a{
+    text-decoration:none;
+    background:#7d4c2b;
+    color:white;
+    padding:14px 30px;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:600;
+    transition:.35s;
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+.botones a:hover{
+    background:#a36a3c;
+    transform:translateY(-5px);
+}
+/* RESPONSIVE */
+@media(max-width:768px){
+    .slider{
+        height:380px;
+    }
+    .slide img{
+        width:85%;
+        height:70%;
+    }
+    .overlay h3{
+        font-size:30px;
+    }
+    .overlay p{
+        font-size:18px;
+    }
+    .botones{
+        flex-direction:column;
+    }
+}
+/* FLECHAS */
+.flecha{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.90);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:.35s;
+    box-shadow:0 8px 20px rgba(0,0,0,.20);
+}
+.flecha:hover{
+    transform:translateY(-50%) scale(1.12);
+    background:#ffffff;
+}
+.izquierda{
+    left:20px;
+}
+.derecha{
+    right:20px;
+}
+/* IMAGEN DE LAS FLECHAS */
+.flecha img{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+}
+/* INDICADORES */
+.indicadores{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:35px;
+}
+.dot{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#d0b08d;
+    cursor:pointer;
+    transition:.35s;
+}
+.dot:hover{
+    transform:scale(1.25);
+}
+.dot.activo{
+    width:18px;
+    height:18px;
+    background:#7d4c2b;
+    transform:scale(1.30);
+}
+/* ANIMACIÓN DEL SLIDER */
+@keyframes aparecerSlide{
+    0%{
+        opacity:0;
+        transform:translateX(60px);
+    }
+    100%{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+.slide.activo{
+    animation:aparecerSlide .8s ease;
+}
+/* SOMBRA DEL CARRUSEL */
+.slider:hover{
+    box-shadow:0 20px 45px rgba(0,0,0,.20);
+}
+/* EFECTO SUAVE GENERAL */
+.slider,
+.slide,
+.flecha,
+.dot{
+    transition:all .35s ease;
+}
+/* RESPONSIVE TABLET */
+@media(max-width:900px){
+    .flecha{
+        width:55px;
+        height:55px;
+    }
+    .flecha img{
+        width:24px;
+        height:24px;
+    }
+}
+/* RESPONSIVE CELULAR */
+@media(max-width:600px){
+    .flecha{
+        width:42px;
+        height:42px;
+    }
+    .flecha img{
+        width:18px;
+        height:18px;
+    }
+    .izquierda{
+        left:8px;
+    }
+    .derecha{
+        right:8px;
+    }
+    .indicadores{
+        gap:10px;
+        margin-top:20px;
+    }
+    .dot{
+        width:12px;
+        height:12px;
+    }
+    .dot.activo{
+        width:14px;
+        height:14px;
+    }
+}
+/* CONTACTO */
+.contacto{
+    width:100%;
+    padding:80px 20px;
+    background:linear-gradient(
+        135deg,
+        #f9f2ea,
+        #f3dfc8
+    );
+    text-align:center;
+}
+.contacto-contenedor{
+    max-width:900px;
+    margin:auto;
+}
+.contacto h2{
+    font-family:'Playfair Display',serif;
+    font-size:48px;
+    color:#5d351b;
+    margin-bottom:20px;
+}
+.contacto p{
+    font-size:20px;
+    color:#6b4a33;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+/* BOTÓN WHATSAPP */
+.whatsapp-boton{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:18px 35px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:600;
+    border-radius:50px;
+    transition:.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+}
+.whatsapp-boton:hover{
+    transform:translateY(-5px);
+    background:#1fb958;
+}
+.whatsapp-boton i{
+    font-size:30px;
+}
+/* FOOTER */
+.footer{
+    background:linear-gradient(
+        135deg,
+        #4b2e1f,
+        #6d4325,
+        #8d5a34
+    );
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+}
+.footer h2{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    margin-bottom:15px;
+}
+.footer p{
+    font-size:18px;
+    opacity:.95;
+    margin-top:10px;
+}
+/* REDES DEL FOOTER */
+.footer-redes{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin:35px 0;
+}
+.footer-redes a{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    font-size:28px;
+    transition:.35s;
+}
+.footer-redes a:hover{
+    background:white;
+    color:#6d4325;
+    transform:translateY(-8px) scale(1.1);
+}
+/* COPYRIGHT */
+.copyright{
+    margin-top:20px;
+    font-size:16px;
+    letter-spacing:1px;
+    opacity:.85;
+}
+/* BOTÓN FLOTANTE */
+.whatsapp-flotante{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    font-size:36px;
+    z-index:999;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    animation:pulso 2s infinite;
+    transition:.3s;
+}
+.whatsapp-flotante:hover{
+    transform:scale(1.12);
+}
+/* ANIMACIÓN PULSO */
+@keyframes pulso{
+    0%{
+        box-shadow:0 0 0 0 rgba(37,211,102,.6);
+    }
+    70%{
+        box-shadow:0 0 0 18px rgba(37,211,102,0);
+    }
+    100%{
+        box-shadow:0 0 0 0 rgba(37,211,102,0);
+    }
+}
+/* ANIMACIÓN GENERAL */
+.contacto,
+.footer{
+    animation:aparecer 1s ease;
+}
+/* RESPONSIVE */
+@media(max-width:768px){
+    .contacto h2{
+        font-size:36px;
+    }
+    .contacto p{
+        font-size:17px;
+    }
+    .whatsapp-boton{
+        font-size:17px;
+        padding:15px 25px;
+    }
+    .footer h2{
+        font-size:32px;
+    }
+    .footer-redes{
+        gap:15px;
+    }
+    .footer-redes a{
+        width:50px;
+        height:50px;
+        font-size:22px;
+    }
+    .whatsapp-flotante{
+        width:60px;
+        height:60px;
+        font-size:30px;
+        right:15px;
+        bottom:15px;
+    }
+}
+/* ANIMACIONES GENERALES */
+@keyframes aparecer {
+    0%{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+@keyframes aparecerIzquierda {
+    0%{
+        opacity:0;
+        transform:translateX(-80px);
+    }
+    100%{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+@keyframes aparecerDerecha {
+    0%{
+        opacity:0;
+        transform:translateX(80px);
+    }
+    100%{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+@keyframes zoom {
+    0%{
+        transform:scale(.90);
+        opacity:0;
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+@keyframes flotar {
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+/* EFECTOS GENERALES */
+header{
+    animation:zoom 1s ease;
+}
+.hero{
+    animation:aparecer 1s ease;
+}
+.productos{
+    animation:aparecer 1.2s ease;
+}
+.contacto{
+    animation:aparecer 1.2s ease;
+}
+.footer{
+    animation:aparecer 1.2s ease;
+}
+/* HOVER IMÁGENES */
+.slide img{
+    transition:.50s;
+}
+.slide:hover img{
+    transform:scale(1.07);
+}
+/* HOVER BOTONES */
+.botones a,
+.whatsapp-boton{
+    transition:.35s;
+}
+.botones a:hover,
+.whatsapp-boton:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+/* HOVER REDES */
+.redes-sociales a,
+.footer-redes a{
+    transition:.35s;
+}
+.redes-sociales a:hover,
+.footer-redes a:hover{
+    transform:translateY(-8px) scale(1.08);
+}
+/* TITULOS */
+.titulo-panaderia{
+    animation:aparecerIzquierda 1s ease;
+}
+.titulo-principal{
+    animation:aparecerDerecha 1s ease;
+}
+/* EFECTO TARJETAS */
+.slider{
+    transition:.40s;
+}
+.slider:hover{
+    box-shadow:0 18px 40px rgba(0,0,0,.20);
+}
+/* BOTÓN FLOTANTE */
+.whatsapp-flotante{
+    animation:flotar 2s infinite;
+}
+/* EFECTO PRODUCTOS */
+.overlay{
+    transition:.50s;
+}
+.overlay h3{
+    transition:.35s;
+}
+.overlay p{
+    transition:.35s;
+}
+.slide:hover .overlay h3{
+    transform:translateY(-5px);
+}
+.slide:hover .overlay p{
+    transform:translateY(-3px);
+}
+/* LINKS */
+a{
+    transition:.30s;
+}
+/* SELECCIÓN DE TEXTO */
+::selection{
+    background:#8b5a2b;
+    color:white;
+}
+/* SOMBRAS SUAVES */
+.mensaje-bienvenida,
+.slider,
+.contacto-contenedor,
+.footer{
+    box-shadow:0 10px 30px rgba(0,0,0,.10);
+}
+/* EFECTO SCROLL */
+html{
+    scroll-behavior:smooth;
+}
+/* TRANSICIONES GENERALES */
+*{
+    transition:
+    background .3s,
+    color .3s,
+    border .3s;
+}
+/* PANTALLAS GRANDES */
+@media (min-width:1400px){
+    .carrusel{
+        max-width:1300px;
+    }
+    .slider{
+        height:650px;
+    }
+    .slide img{
+        width:70%;
+        height:70%;
+    }
+}
+/* NOTEBOOK */
+@media (max-width:1200px){
+    .encabezado{
+        border-bottom-left-radius:90px;
+        border-bottom-right-radius:90px;
+    }
+    .titulo-panaderia{
+        font-size:58px;
+    }
+    .titulo-principal{
+        font-size:45px;
+    }
+    .slider{
+        height:500px;
+    }
+}
+/* TABLET */
+@media (max-width:992px){
+    .header-contenido{
+        padding:20px;
+    }
+    .titulo-panaderia{
+        font-size:48px;
+    }
+    .titulo-principal{
+        font-size:38px;
+    }
+    .descripcion{
+        font-size:18px;
+    }
+    .hero h2{
+        font-size:40px;
+    }
+    .mensaje-bienvenida{
+        width:95%;
+    }
+    .titulo-productos{
+        padding:15px 40px;
+    }
+    .titulo-productos h2{
+        font-size:34px;
+    }
+    .slider{
+        height:430px;
+    }
+    .slide img{
+        width:80%;
+        height:70%;
+    }
+    .overlay h3{
+        font-size:28px;
+    }
+    .overlay p{
+        font-size:18px;
+    }
+}
+/* CELULAR */
+@media (max-width:768px){
+    .encabezado{
+        min-height:280px;
+        border-bottom-left-radius:70px;
+        border-bottom-right-radius:70px;
+        padding:40px 15px;
+    }
+    .titulo-panaderia{
+        font-size:36px;
+        letter-spacing:2px;
+    }
+    .titulo-principal{
+        font-size:30px;
+    }
+    .descripcion{
+        font-size:16px;
+    }
+    .hero{
+        padding:50px 15px;
+    }
+    .hero h2{
+        font-size:34px;
+    }
+    .mensaje-bienvenida{
+        padding:20px;
+        border-radius:30px;
+    }
+    .mensaje-bienvenida p{
+        font-size:16px;
+    }
+    .redes-sociales{
+        gap:12px;
+    }
+    .redes-sociales a{
+        padding:12px 18px;
+        font-size:15px;
+    }
+    .titulo-productos{
+        width:90%;
+        padding:15px;
+    }
+    .titulo-productos h2{
+        font-size:28px;
+        text-align:center;
+    }
+    .carrusel{
+        width:95%;
+    }
+    .slider{
+        height:330px;
+        border-radius:25px;
+    }
+    .slide img{
+        width:90%;
+        height:65%;
+    }
+    .overlay h3{
+        font-size:22px;
+        padding:10px 25px;
+    }
+    .overlay p{
+        font-size:16px;
+        padding:8px 20px;
+    }
+    .botones{
+        flex-direction:column;
+        gap:10px;
+    }
+    .botones a{
+        width:220px;
+        text-align:center;
+        font-size:15px;
+        padding:12px;
+    }
+}
+/* CELULARES PEQUEÑOS */
+@media (max-width:480px){
+    .titulo-panaderia{
+        font-size:30px;
+    }
+    .titulo-principal{
+        font-size:24px;
+    }
+    .hero h2{
+        font-size:28px;
+    }
+    .slider{
+        height:280px;
+    }
+    .slide img{
+        width:95%;
+        height:60%;
+    }
+    .overlay{
+        opacity:1;
+        background:rgba(0,0,0,.15);
+    }
+    .overlay h3{
+        font-size:18px;
+    }
+    .overlay p{
+        font-size:14px;
+    }
+}
+/* PIE DE PÁGINA */
+.footer{
+    border-top-left-radius:60px;
+    border-top-right-radius:60px;
+}
+/* EFECTO FINAL */
+body{
+    background:linear-gradient(
+        180deg,
+        #faf6f1,
+        #fffdfb
+    );
+}
